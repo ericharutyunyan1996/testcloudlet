@@ -82,6 +82,9 @@ reset data), report a bug, share it, a tour of the other features, and a develop
 
 Requirements: 64-bit Windows 10 or 11 (or Windows Server 2019+), Docker Desktop, 8 GB RAM recommended.
 
+TestCloudlet is built for Windows, Linux, and macOS. The first beta test starts with the Windows installer; the
+Linux and macOS packages come next.
+
 ## Try the Notes example
 
 [examples/notes-app](examples/notes-app) is a small application (web page, REST API, PostgreSQL). Download this

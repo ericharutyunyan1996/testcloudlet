@@ -75,6 +75,9 @@ SQL կոնսոլը, տվյալների reset-ը), ինչպես bug report գրե
 
 Ինչ է պետք․ 64-բիթ Windows 10 կամ 11 (կամ Windows Server 2019+), Docker Desktop, լավ կլինի 8 ԳԲ RAM։
 
+TestCloudlet-ը նախատեսված է Windows-ի, Linux-ի և macOS-ի համար։ Beta թեստավորման առաջին փուլում հասանելի է
+Windows Installer-ը, Linux-ի և macOS-ի տարբերակները՝ շուտով։
+
 ## Փորձեք Notes օրինակը
 
 [examples/notes-app](examples/notes-app)-ը փոքրիկ հավելված է (վեբ էջ, REST API, PostgreSQL)։ Ներբեռնեք այս
