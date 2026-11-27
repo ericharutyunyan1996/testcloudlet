@@ -12,12 +12,13 @@ Docker, Kubernetes կամ remote agent-ներ։
 
 [English](README.md)
 
-## Վիդեո (4 րոպե, առանց ձայնի, անգլերեն ենթագրերով)
+## Վիդեո ձեռնարկ (8 րոպե, առանց ձայնի, անգլերեն ենթագրերով)
 
-Ինչ է TestCloudlet-ը, ինչով է տարբեր, հիմնական հնարավորությունները, ու թե ինչպես է QA-ի գտած սխալը հասնում
-ծրագրավորողին՝ նրա սեփական միջավայրով։
+Քայլ առ քայլ․ ինչպես վիզարդով միջավայր ստեղծել, ինչպես թեստավորել (հավելվածը, լոգերը, health-ը, snapshot-ները,
+SQL կոնսոլը, տվյալների reset-ը), ինչպես bug report գրել ու կիսվել, մյուս հնարավորությունները, ու թե ինչպես է
+ծրագրավորողը ստանում իր սեփական պատճենը։
 
-**[▶ Դիտել վիդեոն](https://github.com/ericharutyunyan1996/testcloudlet/releases/latest/download/TestCloudlet-demo-en.mp4)**
+**[▶ Դիտել ձեռնարկը](https://github.com/ericharutyunyan1996/testcloudlet/releases/latest/download/TestCloudlet-demo-en.mp4)**
 
 ![Վահանակ](media/screenshots/light-page-dashboard.png)
 

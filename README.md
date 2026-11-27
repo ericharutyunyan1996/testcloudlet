@@ -11,12 +11,12 @@ exact copy of the environment where a bug happened. Self-hosted, on Docker, Kube
 
 [Հայերեն](README.hy.md)
 
-## Demo video (4 minutes, no sound, English subtitles)
+## Video tutorial (8 minutes, no sound, English subtitles)
 
-What TestCloudlet is, why it is different, a tour of its features, and a bug going from a QA engineer to a
-developer's own copy of the environment.
+Step by step: create an environment with the wizard, test with it (app, logs, health, snapshots, SQL console,
+reset data), report a bug, share it, a tour of the other features, and a developer getting their own copy.
 
-**[▶ Watch the demo](https://github.com/ericharutyunyan1996/testcloudlet/releases/latest/download/TestCloudlet-demo-en.mp4)**
+**[▶ Watch the tutorial](https://github.com/ericharutyunyan1996/testcloudlet/releases/latest/download/TestCloudlet-demo-en.mp4)**
 
 ![Dashboard](media/screenshots/light-page-dashboard.png)
 
