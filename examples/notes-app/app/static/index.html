@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+  h1 { margin-bottom: 4px; }
+  .sub { color: #666; margin-top: 0; }
+  form { display: flex; gap: 8px; margin: 20px 0; }
+  input { flex: 1; padding: 8px; font-size: 15px; border: 1px solid #ccc; border-radius: 6px; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button.del { background: #dc2626; padding: 4px 10px; }
+  ul { list-style: none; padding: 0; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #eee; }
+  li span { flex: 1; }
+  li.done span { text-decoration: line-through; color: #888; }
+  #error { color: #dc2626; }
+</style>
+</head>
+<body>
+<h1>Notes</h1>
+<p class="sub">Web page + REST API (<code>/api/notes</code>) + PostgreSQL</p>
+<form id="add">
+  <input id="title" placeholder="New note" autocomplete="off" required>
+  <button>Add</button>
+</form>
+<p id="error"></p>
+<ul id="list"></ul>
+<script>
+const list = document.getElementById("list");
+const error = document.getElementById("error");
+
+async function call(method, url, body) {
+  const res = await fetch(url, { method, headers: { "Content-Type": "application/json" },
+                                 body: body ? JSON.stringify(body) : undefined });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
+  return res.status === 204 ? null : res.json();
+}
+
+async function load() {
+  try {
+    const notes = await call("GET", "api/notes");
+    list.innerHTML = "";
+    for (const n of notes) {
+      const li = document.createElement("li");
+      li.className = n.done ? "done" : "";
+      const box = document.createElement("input");
+      box.type = "checkbox"; box.checked = n.done; box.style.flex = "0";
+      box.onchange = () => call("PATCH", `api/notes/${n.id}`, { done: box.checked }).then(load);
+      const text = document.createElement("span"); text.textContent = n.title;
+      const del = document.createElement("button"); del.className = "del"; del.textContent = "Delete";
+      del.onclick = () => call("DELETE", `api/notes/${n.id}`).then(load);
+      li.append(box, text, del);
+      list.append(li);
+    }
+    error.textContent = "";
+  } catch (e) { error.textContent = e.message; }
+}
+
+document.getElementById("add").onsubmit = async (e) => {
+  e.preventDefault();
+  const title = document.getElementById("title");
+  try { await call("POST", "api/notes", { title: title.value }); title.value = ""; load(); }
+  catch (err) { error.textContent = err.message; }
+};
+load();
+</script>
+</body>
+</html>

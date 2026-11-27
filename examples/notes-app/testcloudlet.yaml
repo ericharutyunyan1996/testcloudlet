@@ -1,0 +1,51 @@
+# Notes: a small application (web page, REST API, PostgreSQL) for trying TestCloudlet end to end.
+#   testcloudlet environment create -f examples/notes-app/testcloudlet.yaml
+version: "1"
+
+project:
+  name: notes
+  display_name: Notes
+
+environment:
+  name: notes-qa
+  mode: full
+  ttl: 8h
+  on_expire: stop
+
+applications:
+  notes:
+    kind: backend
+    requires: [postgresql]
+    source:
+      type: dockerfile
+      context: ./app
+    ports:
+      - name: http
+        container: 8000
+    readiness:
+      type: http
+      path: /health
+      port: 8000
+
+services:
+  postgres:
+    type: postgresql
+    version: "16"
+    settings:
+      database: notes
+
+connections:
+  - { from: notes, to: postgres }
+
+initialization:
+  - name: seed-notes
+    action: sql
+    target: postgres
+    sql:
+      inline: |
+        CREATE TABLE IF NOT EXISTS notes (
+          id SERIAL PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL DEFAULT '',
+          done BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+        INSERT INTO notes (title) VALUES ('Welcome! This note was seeded by TestCloudlet'), ('Try the API: GET /api/notes');
+    after: [postgres]
+    before: [notes]

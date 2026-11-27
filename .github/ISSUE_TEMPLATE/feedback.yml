@@ -1,0 +1,28 @@
+name: Feedback or idea
+description: Tell us what you think, what is missing, or what would make you use TestCloudlet.
+labels: [feedback]
+body:
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options: [QA engineer, Developer, Team lead or manager, DevOps, Other]
+  - type: textarea
+    id: liked
+    attributes:
+      label: What worked well?
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing or confusing?
+    validations:
+      required: true
+  - type: dropdown
+    id: would-use
+    attributes:
+      label: Would you use TestCloudlet in your team?
+      options: ["Yes", Maybe, "No"]
+  - type: textarea
+    id: why
+    attributes:
+      label: Why, or what would change your answer?
